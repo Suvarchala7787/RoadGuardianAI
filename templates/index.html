@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="RoadGuardian AI - Smart road safety, accident reporting, hazard reporting and emergency assistance.">
+
+    <meta
+        name="theme-color"
+        content="#07111f">
+
+    <title>RoadGuardian AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="navbar-container">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="#home"
+            class="logo"
+            onclick="showPage('home'); return false;">
+
+            🚗 RoadGuardian
+            <span>AI</span>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links">
+
+
+            <a
+                href="#home"
+                onclick="showPage('home'); return false;">
+
+                Home
+
+            </a>
+
+
+            <a
+                href="#safety"
+                onclick="showPage('safety'); return false;">
+
+                Safety
+
+            </a>
+
+
+            <a
+                href="#hazards"
+                onclick="showPage('hazards'); return false;">
+
+                Hazards
+
+            </a>
+
+
+            <a
+                href="#accidents"
+                onclick="showPage('accidents'); return false;">
+
+                Accidents
+
+            </a>
+
+
+            <a
+                href="#dashboard"
+                onclick="showPage('dashboard'); return false;">
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="#assistant"
+                onclick="showPage('assistant'); return false;">
+
+                AI Assistant
+
+            </a>
+
+
+            <button
+                type="button"
+                class="nav-location-button"
+                onclick="getLocation()">
+
+                📍 My Location
+
+            </button>
+
+
+        </nav>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+<!-- =====================================================
+     HOME PAGE
+===================================================== -->
+
+<section
+    id="home"
+    class="page-section home-page active-page">
+
+
+    <div class="hero-container">
+
+
+        <div class="hero-content">
+
+
+            <p class="tag">
+
+                🛡️ AI-POWERED ROAD SAFETY
+
+            </p>
+
+
+            <h1>
+
+                Your Smart Guardian
+
+                <br>
+
+                <span>
+                    On Every Journey.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-text">
+
+                RoadGuardian AI helps you respond quickly
+                during road emergencies with smart safety
+                assistance, accident reporting, road hazard
+                reporting, location detection and emergency
+                support.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <button
+                    type="button"
+                    class="sos-button"
+                    onclick="triggerSOS()">
+
+                    🚨 EMERGENCY SOS
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="location-button"
+                    onclick="getLocation()">
+
+                    📍 Detect My Location
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- GUARDIAN STATUS -->
+
+        <div class="hero-card">
+
+
+            <div class="status-icon">
+
+                🛡️
+
+            </div>
+
+
+            <h2>
+
+                Guardian Status
+
+            </h2>
+
+
+            <div class="status">
+
+                <span></span>
+
+                SYSTEM ACTIVE
+
+            </div>
+
+
+            <p id="heroLocationStatus">
+
+                Your safety assistant is ready.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     SAFETY PAGE
+===================================================== -->
+
+<section
+    id="safety"
+    class="page-section safety-section">
+
+
+    <div class="section-title">
+
+
+        <p class="tag">
+
+            🚨 EMERGENCY CENTER
+
+        </p>
+
+
+        <h2>
+
+            Get Help When
+
+            <br>
+
+            <span>
+                Every Second Matters.
+            </span>
+
+        </h2>
+
+
+    </div>
+
+
+
+    <div class="cards">
+
+
+        <!-- SOS -->
+
+        <div class="card emergency-card">
+
+
+            <div class="card-icon">
+
+                🚨
+
+            </div>
+
+
+            <h3>
+
+                Emergency SOS
+
+            </h3>
+
+
+            <p>
+
+                Quickly activate emergency mode and
+                access important emergency services.
+
+            </p>
+
+
+            <button
+                type="button"
+                class="card-action sos-card-button"
+                onclick="triggerSOS()">
+
+                🚨 Activate SOS
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- LOCATION -->
+
+        <div class="card">
+
+
+            <div class="card-icon">
+
+                📍
+
+            </div>
+
+
+            <h3>
+
+                Live Location
+
+            </h3>
+
+
+            <p>
+
+                Detect your current location using
+                your device GPS.
+
+            </p>
+
+
+            <div
+                id="locationResult"
+                class="location-result">
+
+                Location not detected
+
+            </div>
+
+
+            <button
+                type="button"
+                class="card-action location-card-button"
+                onclick="getLocation()">
+
+                📍 Detect Location
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- CONTACTS -->
+
+        <div class="card">
+
+
+            <div class="card-icon">
+
+                📞
+
+            </div>
+
+
+            <h3>
+
+                Emergency Contacts
+
+            </h3>
+
+
+            <p>
+
+                Quickly contact emergency services.
+
+            </p>
+
+
+            <div class="contacts">
+
+
+                <div class="contact-row">
+
+                    <span>
+
+                        🚑 Ambulance
+
+                    </span>
+
+
+                    <a
+                        href="tel:108"
+                        class="contact-number">
+
+                        108
+
+                    </a>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <span>
+
+                        🚓 Police
+
+                    </span>
+
+
+                    <a
+                        href="tel:112"
+                        class="contact-number">
+
+                        112
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     HAZARDS PAGE
+===================================================== -->
+
+<section
+    id="hazards"
+    class="page-section hazards-section">
+
+
+    <div class="section-title">
+
+
+        <p class="tag">
+
+            🚧 ROAD HAZARD REPORTER
+
+        </p>
+
+
+        <h2>
+
+            Spot Something?
+
+            <span>
+                Report It Quickly.
+            </span>
+
+        </h2>
+
+
+        <p class="section-description">
+
+            Help make roads safer by reporting hazards
+            near your current location.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="hazard-container">
+
+
+        <!-- HAZARD INFORMATION -->
+
+        <div class="hazard-info">
+
+
+            <div class="hazard-icon">
+
+                🚧
+
+            </div>
+
+
+            <h3>
+
+                Report a Road Hazard
+
+            </h3>
+
+
+            <p>
+
+                Enter your name, select the hazard,
+                describe the problem, attach a photo
+                and attach your current GPS location.
+
+            </p>
+
+
+
+            <div class="hazard-features">
+
+
+                <button
+                    type="button"
+                    class="hazard-feature"
+                    onclick="attachHazardLocation()">
+
+                    📍 GPS location attachment
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="hazard-feature"
+                    onclick="openHazardPhotoPicker()">
+
+                    📷 Hazard photo upload
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="hazard-feature"
+                    onclick="focusReporterName()">
+
+                    👤 Reporter name
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="hazard-feature"
+                    onclick="detectHazardArea()">
+
+                    🏘️ Detect area
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- HAZARD FORM -->
+
+        <div class="hazard-form">
+
+
+            <form
+                id="hazardForm"
+                enctype="multipart/form-data">
+
+
+                <label for="reporterName">
+
+                    👤 Your Name
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="reporterName"
+                    name="reporter_name"
+                    placeholder="Enter your full name"
+                    required>
+
+
+
+                <label for="hazardType">
+
+                    🚧 Hazard Type
+
+                </label>
+
+
+                <select
+                    id="hazardType"
+                    name="hazard_type"
+                    required>
+
+
+                    <option value="">
+
+                        Select a hazard
+
+                    </option>
+
+
+                    <option value="Pothole">
+
+                        🕳️ Pothole
+
+                    </option>
+
+
+                    <option value="Road Construction">
+
+                        🚧 Road Construction
+
+                    </option>
+
+
+                    <option value="Broken Traffic Signal">
+
+                        🚦 Broken Traffic Signal
+
+                    </option>
+
+
+                    <option value="Waterlogged Road">
+
+                        🌊 Waterlogged Road
+
+                    </option>
+
+
+                    <option value="Fallen Tree">
+
+                        🌳 Fallen Tree
+
+                    </option>
+
+
+                    <option value="Blocked Road">
+
+                        🚗 Blocked Road
+
+                    </option>
+
+
+                    <option value="Other Hazard">
+
+                        ⚠️ Other Hazard
+
+                    </option>
+
+
+                </select>
+
+
+
+                <label for="hazardDescription">
+
+                    📝 Description
+
+                </label>
+
+
+                <textarea
+                    id="hazardDescription"
+                    name="description"
+                    placeholder="Describe the road hazard..."
+                    required></textarea>
+
+
+
+                <label for="hazardImage">
+
+                    📷 Hazard Photo
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="hazardImage"
+                    name="hazard_image"
+                    accept="image/*">
+
+
+
+                <div
+                    id="hazardImagePreview"
+                    class="image-preview"
+                    style="display:none;">
+
+
+                    <img
+                        id="hazardPreview"
+                        src=""
+                        alt="Hazard preview">
+
+
+                    <button
+                        type="button"
+                        onclick="removeHazardImage()">
+
+                        ✕ Remove
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- LOCATION -->
+
+                <div class="location-box">
+
+
+                    <div>
+
+
+                        <strong>
+
+                            📍 Report Location
+
+                        </strong>
+
+
+                        <p id="hazardLocationText">
+
+                            Location not attached
+
+                        </p>
+
+
+                        <p
+                            id="hazardVillageText"
+                            class="village-text">
+
+                            Area not detected
+
+                        </p>
+
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="small-button"
+                        onclick="attachHazardLocation()">
+
+                        📍 Attach
+
+                    </button>
+
+
+                </div>
+
+
+
+                <input
+                    type="hidden"
+                    id="hazardLatitude"
+                    name="latitude">
+
+
+                <input
+                    type="hidden"
+                    id="hazardLongitude"
+                    name="longitude">
+
+
+                <input
+                    type="hidden"
+                    id="hazardVillage"
+                    name="village">
+
+
+                <input
+                    type="hidden"
+                    id="hazardAccuracy"
+                    name="accuracy">
+
+
+
+                <button
+                    type="submit"
+                    class="submit-button">
+
+                    🚧 Submit Hazard Report
+
+                </button>
+
+
+                <div
+                    id="hazardMessage"
+                    class="form-message">
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- COMMUNITY REPORTS -->
+
+    <div class="section-title community-title">
+
+
+        <p class="tag">
+
+            📋 COMMUNITY REPORTS
+
+        </p>
+
+
+        <h2>
+
+            Recent Hazard
+
+            <span>
+                Reports.
+            </span>
+
+        </h2>
+
+
+    </div>
+
+
+
+    <div id="hazardReports">
+
+
+        <div class="empty-history">
+
+            Loading hazard reports...
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     ACCIDENTS PAGE
+===================================================== -->
+
+<section
+    id="accidents"
+    class="page-section accidents-section">
+
+
+    <div class="section-title">
+
+
+        <p class="tag">
+
+            🚑 ACCIDENT REPORTER
+
+        </p>
+
+
+        <h2>
+
+            Accident Happened?
+
+            <span>
+                Report It Immediately.
+            </span>
+
+        </h2>
+
+
+        <p class="section-description">
+
+            Report a road accident with location,
+            severity, people involved and injury status.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="accident-container">
+
+
+        <!-- ACCIDENT INFORMATION -->
+
+        <div class="accident-info">
+
+
+            <div class="accident-icon">
+
+                🚑
+
+            </div>
+
+
+            <h3>
+
+                Report a Road Accident
+
+            </h3>
+
+
+            <p>
+
+                Use this section when a vehicle collision,
+                injury or serious road accident occurs.
+
+            </p>
+
+
+            <div class="accident-warning">
+
+                ⚠️ If someone is seriously injured,
+                contact emergency services immediately.
+
+            </div>
+
+
+            <div class="accident-features">
+
+
+                <button
+                    type="button"
+                    class="accident-feature"
+                    onclick="attachAccidentLocation()">
+
+                    📍 Attach accident location
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="accident-feature"
+                    onclick="document.getElementById('accidentReporterName').focus()">
+
+                    👤 Add reporter details
+
+                </button>
+
+
+                <a
+                    href="tel:112"
+                    class="accident-feature">
+
+                    🚓 Call emergency services — 112
+
+                </a>
+
+
+                <a
+                    href="tel:108"
+                    class="accident-feature">
+
+                    🚑 Call ambulance — 108
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ACCIDENT FORM -->
+
+        <div class="accident-form">
+
+
+            <form
+                id="accidentForm"
+                enctype="multipart/form-data">
+
+
+                <label for="accidentReporterName">
+
+                    👤 Reporter Name
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="accidentReporterName"
+                    name="reporter_name"
+                    placeholder="Enter your name"
+                    required>
+
+
+
+                <label for="accidentType">
+
+                    🚗 Accident Type
+
+                </label>
+
+
+                <select
+                    id="accidentType"
+                    name="accident_type"
+                    required>
+
+
+                    <option value="">
+
+                        Select accident type
+
+                    </option>
+
+
+                    <option value="Vehicle Collision">
+
+                        🚗 Vehicle Collision
+
+                    </option>
+
+
+                    <option value="Bike Accident">
+
+                        🏍️ Bike Accident
+
+                    </option>
+
+
+                    <option value="Pedestrian Accident">
+
+                        🚶 Pedestrian Accident
+
+                    </option>
+
+
+                    <option value="Multiple Vehicle Accident">
+
+                        🚘 Multiple Vehicle Accident
+
+                    </option>
+
+
+                    <option value="Vehicle Rollover">
+
+                        🔄 Vehicle Rollover
+
+                    </option>
+
+
+                    <option value="Hit and Run">
+
+                        🚨 Hit and Run
+
+                    </option>
+
+
+                    <option value="Other Accident">
+
+                        ⚠️ Other Accident
+
+                    </option>
+
+
+                </select>
+
+
+
+                <label for="accidentSeverity">
+
+                    🚨 Accident Severity
+
+                </label>
+
+
+                <select
+                    id="accidentSeverity"
+                    name="severity"
+                    required>
+
+
+                    <option value="">
+
+                        Select severity
+
+                    </option>
+
+
+                    <option value="Minor">
+
+                        🟢 Minor
+
+                    </option>
+
+
+                    <option value="Moderate">
+
+                        🟡 Moderate
+
+                    </option>
+
+
+                    <option value="Serious">
+
+                        🟠 Serious
+
+                    </option>
+
+
+                    <option value="Critical">
+
+                        🔴 Critical
+
+                    </option>
+
+
+                </select>
+
+
+
+                <label for="peopleInvolved">
+
+                    👥 People Involved
+
+                </label>
+
+
+                <input
+                    type="number"
+                    id="peopleInvolved"
+                    name="people_involved"
+                    min="1"
+                    placeholder="Number of people"
+                    required>
+
+
+
+                <label for="injuryStatus">
+
+                    🩹 Injury Status
+
+                </label>
+
+
+                <select
+                    id="injuryStatus"
+                    name="injury_status"
+                    required>
+
+
+                    <option value="">
+
+                        Select injury status
+
+                    </option>
+
+
+                    <option value="No Injuries">
+
+                        🟢 No Injuries
+
+                    </option>
+
+
+                    <option value="Minor Injuries">
+
+                        🟡 Minor Injuries
+
+                    </option>
+
+
+                    <option value="Serious Injuries">
+
+                        🟠 Serious Injuries
+
+                    </option>
+
+
+                    <option value="Unknown">
+
+                        ⚪ Unknown
+
+                    </option>
+
+
+                </select>
+
+
+
+                <label for="accidentDescription">
+
+                    📝 Accident Description
+
+                </label>
+
+
+                <textarea
+                    id="accidentDescription"
+                    name="description"
+                    placeholder="Describe what happened..."
+                    required></textarea>
+
+
+
+                <label for="accidentImage">
+
+                    📷 Accident Photo
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="accidentImage"
+                    name="accident_image"
+                    accept="image/*">
+
+
+
+                <!-- ACCIDENT LOCATION -->
+
+                <div class="location-box">
+
+
+                    <div>
+
+
+                        <strong>
+
+                            📍 Accident Location
+
+                        </strong>
+
+
+                        <p id="accidentLocationText">
+
+                            Location not attached
+
+                        </p>
+
+
+                        <p
+                            id="accidentVillageText"
+                            class="village-text">
+
+                            Area not detected
+
+                        </p>
+
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="small-button"
+                        onclick="attachAccidentLocation()">
+
+                        📍 Attach
+
+                    </button>
+
+
+                </div>
+
+
+
+                <input
+                    type="hidden"
+                    id="accidentLatitude"
+                    name="latitude">
+
+
+                <input
+                    type="hidden"
+                    id="accidentLongitude"
+                    name="longitude">
+
+
+                <input
+                    type="hidden"
+                    id="accidentVillage"
+                    name="village">
+
+
+
+                <button
+                    type="submit"
+                    class="submit-button accident-submit">
+
+                    🚑 Submit Accident Report
+
+                </button>
+
+
+                <div
+                    id="accidentMessage"
+                    class="form-message">
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     DASHBOARD PAGE
+===================================================== -->
+
+<section
+    id="dashboard"
+    class="page-section dashboard-section">
+
+
+    <div class="section-title">
+
+
+        <p class="tag">
+
+            📊 SAFETY DASHBOARD
+
+        </p>
+
+
+        <h2>
+
+            Your Road Safety
+
+            <span>
+                Command Center.
+            </span>
+
+        </h2>
+
+
+    </div>
+
+
+
+    <div class="dashboard-grid">
+
+
+        <!-- EMERGENCY -->
+
+        <div
+            class="dashboard-card"
+            onclick="triggerSOS()">
+
+
+            <div class="dashboard-icon">
+
+                🚨
+
+            </div>
+
+
+            <h3>
+
+                Emergency Status
+
+            </h3>
+
+
+            <div
+                id="dashboardStatus"
+                class="dashboard-status">
+
+                🟢 SYSTEM READY
+
+            </div>
+
+
+            <p>
+
+                RoadGuardian AI is ready for emergencies.
+
+            </p>
+
+
+            <button
+                type="button"
+                class="dashboard-action"
+                onclick="event.stopPropagation(); triggerSOS()">
+
+                🚨 Emergency Mode
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- LOCATION -->
+
+        <div
+            class="dashboard-card"
+            onclick="getLocation()">
+
+
+            <div class="dashboard-icon">
+
+                📍
+
+            </div>
+
+
+            <h3>
+
+                Location Status
+
+            </h3>
+
+
+            <div
+                id="dashboardLocation"
+                class="dashboard-status">
+
+                ⚪ LOCATION NOT DETECTED
+
+            </div>
+
+
+            <p>
+
+                Detect your current GPS location.
+
+            </p>
+
+
+            <button
+                type="button"
+                class="dashboard-action"
+                onclick="event.stopPropagation(); getLocation()">
+
+                📍 Detect Location
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- SAFETY SCORE -->
+
+        <div
+            class="dashboard-card"
+            onclick="showPage('assistant')">
+
+
+            <div class="dashboard-icon">
+
+                🛡️
+
+            </div>
+
+
+            <h3>
+
+                Safety Readiness
+
+            </h3>
+
+
+            <div class="score-circle">
+
+
+                <span id="safetyScore">
+
+                    85
+
+                </span>
+
+
+                <small>
+
+                    /100
+
+                </small>
+
+
+            </div>
+
+
+            <p>
+
+                Your emergency preparedness score.
+
+            </p>
+
+
+            <button
+                type="button"
+                class="dashboard-action"
+                onclick="event.stopPropagation(); showPage('assistant')">
+
+                🤖 Get Guidance
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- HISTORY -->
+
+    <div class="history-container">
+
+
+        <div class="history-header">
+
+
+            <div>
+
+
+                <p class="tag">
+
+                    📋 ACTIVITY
+
+                </p>
+
+
+                <h3>
+
+                    Incident & Accident History
+
+                </h3>
+
+
+            </div>
+
+
+            <button
+                type="button"
+                class="clear-history"
+                onclick="clearHistory()">
+
+                Clear History
+
+            </button>
+
+
+        </div>
+
+
+        <div id="incidentHistory">
+
+
+            <div class="empty-history">
+
+                No incidents recorded yet.
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     AI ASSISTANT PAGE
+===================================================== -->
+
+<section
+    id="assistant"
+    class="page-section assistant-section">
+
+
+    <div class="assistant-content">
+
+
+        <p class="tag">
+
+            🤖 AI SAFETY ASSISTANT
+
+        </p>
+
+
+        <h2>
+
+            Not Sure What To Do?
+
+        </h2>
+
+
+        <p>
+
+            Describe your emergency situation and
+            get quick general safety guidance.
+
+        </p>
+
+
+
+        <div class="chat-box">
+
+
+            <textarea
+                id="emergencyInput"
+                placeholder="Describe your emergency situation..."></textarea>
+
+
+            <button
+                type="button"
+                class="dashboard-action"
+                onclick="getAdvice()">
+
+                🤖 Get Safety Guidance
+
+            </button>
+
+
+            <div
+                id="aiResponse"
+                class="ai-response">
+
+                Your safety guidance will appear here.
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     SOS MODAL
+===================================================== -->
+
+<div
+    id="sosModal"
+    class="sos-modal">
+
+
+    <div class="sos-modal-content">
+
+
+        <button
+            type="button"
+            class="sos-modal-close"
+            onclick="closeSOS()">
+
+            ✕
+
+        </button>
+
+
+        <div class="sos-pulse">
+
+            🚨
+
+        </div>
+
+
+        <h1>
+
+            Emergency Mode Activated
+
+        </h1>
+
+
+        <p class="sos-warning">
+
+            Stay calm. Use emergency services
+            if you need immediate assistance.
+
+        </p>
+
+
+
+        <div class="sos-info">
+
+
+            <div>
+
+                📍 Your Location
+
+                <span id="sosLocation">
+
+                    Location not detected
+
+                </span>
+
+            </div>
+
+
+            <div>
+
+                👤 Reporter
+
+                <span id="sosReporter">
+
+                    Not provided
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="sos-actions">
+
+
+            <a
+                href="tel:112"
+                class="call-button">
+
+                🚓 Call Police — 112
+
+            </a>
+
+
+            <a
+                href="tel:108"
+                class="call-button ambulance">
+
+                🚑 Call Ambulance — 108
+
+            </a>
+
+
+            <a
+                href="#"
+                id="sosMapButton"
+                target="_blank"
+                class="sos-map-button">
+
+                🗺️ Open My Location
+
+            </a>
+
+
+            <button
+                type="button"
+                class="close-sos"
+                onclick="closeSOS()">
+
+                ✕ Close Emergency Mode
+
+            </button>
+
+
+        </div>
+
+
+        <p class="sos-note">
+
+            RoadGuardian AI provides general safety assistance.
+            Contact emergency services for immediate danger.
+
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+
+    <div class="footer-content">
+
+
+        <div>
+
+
+            <div class="logo">
+
+                🚗 RoadGuardian
+                <span>AI</span>
+
+            </div>
+
+
+            <p>
+
+                Smart technology for safer journeys.
+
+            </p>
+
+
+        </div>
+
+
+        <div>
+
+            🚨 Emergency • 🚧 Hazards •
+            🚑 Accidents • 📍 Location
+
+        </div>
+
+
+    </div>
+
+
+    <p class="copyright">
+
+        © 2026 RoadGuardian AI
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     PAGE NAVIGATION
+     
+     IMPORTANT:
+     Only HOME is shown when the website opens.
+     Clicking navbar buttons changes the visible page.
+===================================================== -->
+
+<script>
+
+    function showPage(pageId) {
+
+        /*
+         * Get all application pages
+         */
+        const pages = document.querySelectorAll(".page-section");
+
+
+        /*
+         * Hide every page
+         */
+        pages.forEach(function(page) {
+
+            page.style.display = "none";
+
+            page.classList.remove("active-page");
+
+        });
+
+
+        /*
+         * Find the page that was clicked
+         */
+        const selectedPage =
+            document.getElementById(pageId);
+
+
+        /*
+         * Show only selected page
+         */
+        if (selectedPage) {
+
+            selectedPage.style.display = "block";
+
+            selectedPage.classList.add("active-page");
+
+        }
+
+
+        /*
+         * Move browser to the top.
+         * This prevents the user from opening
+         * another page halfway down.
+         */
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+
+        /*
+         * Update URL hash without reloading.
+         */
+        if (
+            window.location.hash !== "#" + pageId
+        ) {
+
+            history.pushState(
+                null,
+                "",
+                "#" + pageId
+            );
+
+        }
+
+    }
+
+
+
+    /*
+     * When website first opens:
+     *
+     * ALWAYS show HOME.
+     *
+     * This means the user will not see
+     * Safety + Hazards + Accidents + Dashboard
+     * all together.
+     */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            showPage("home");
+
+        }
+    );
+
+
+</script>
+
+
+
+<!-- YOUR EXISTING JAVASCRIPT -->
+
+<script
+    src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+
+</body>
+
+</html>

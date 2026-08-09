@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+roadguardian.db
+uploads/
+static/uploads/
+.env
